@@ -1,9 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { APP_URL } from '../consts';
+import cities from '../cities.json';
+
+// "Midland & Odessa". Name the region instead once there are more than a few.
+const places = cities.map((city) => city.name).join(' & ');
 ---
 
-<Layout title="LiveMusicLocal - Live Music Near You (Beta)" showNav={true}>
+<Layout title={`Live Music in ${places}, TX | LiveMusicLocal`} showNav={true}>
 	<main class="flex-grow flex flex-col items-center px-4 py-6 sm:py-10 relative overflow-hidden bg-[#121212]">
 		<!-- Background Glow Effects -->
 		<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
@@ -36,11 +40,11 @@ import { APP_URL } from '../consts';
 				</div>
 
 				<h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-primary uppercase tracking-wider drop-shadow-[0_0_15px_rgba(187,134,252,0.3)]">
-					Find Your Local Music Scene
+					Live Music in {places}
 				</h1>
 
 				<p class="font-body text-on-surface-variant text-base sm:text-lg md:text-xl max-w-lg">
-					Discover local artists, venues, and live music near you. Explore the LiveMusicLocal web app, now in open beta.
+					See who's playing around {cities.map((city) => city.name).join(' and ')}, Texas, and follow the local bands and venues you like.
 				</p>
 
 				<!-- CTA Area -->
@@ -69,22 +73,39 @@ import { APP_URL } from '../consts';
 
 		</div>
 
+		<section aria-labelledby="shows-title" class="relative z-10 w-full max-w-3xl mx-auto mt-12 md:mt-16">
+			<h2 id="shows-title" class="font-display text-3xl md:text-4xl text-primary uppercase tracking-wider text-center mb-6">Upcoming Shows</h2>
+			<!-- The worker fills this in when the page is opened. -->
+			<div data-shows="all">
+				<p class="text-center font-body text-on-surface-variant">
+					<a href={APP_URL} class="text-primary underline">See what's coming up in the app</a>.
+				</p>
+			</div>
+			<div class="mt-6 flex flex-wrap justify-center gap-3">
+				{cities.map((city) => (
+					<a href={`/live-music/${city.slug}/`} class="px-6 py-3 text-primary font-body font-medium rounded border border-outline-variant hover:bg-primary/10 transition-colors">
+						All {city.name} shows
+					</a>
+				))}
+			</div>
+		</section>
+
 		<section aria-labelledby="app-preview-title" class="relative z-10 w-full max-w-2xl mx-auto mt-12 md:mt-16 text-center">
 			<h2 id="app-preview-title" class="font-display text-3xl md:text-4xl text-primary uppercase tracking-wider">A Look Inside the App</h2>
-			<p class="mt-3 text-on-surface-variant font-body">Preview the Discover screen, then open the app to explore.</p>
+			<p class="mt-3 text-on-surface-variant font-body">Every show has its own page with the date, price and directions, ready to share.</p>
 			<figure class="mt-6">
 				<img
-					src="/images/app-discover-780.webp"
-					srcset="/images/app-discover-390.webp 390w, /images/app-discover-780.webp 780w"
+					src="/images/app-show-780.webp"
+					srcset="/images/app-show-390.webp 390w, /images/app-show-780.webp 780w"
 					sizes="(max-width: 421px) calc(100vw - 32px), 390px"
 					width="780"
 					height="1688"
 					loading="lazy"
 					decoding="async"
-					alt="LiveMusicLocal Discover screen showing Next Live Show, Trending Gigs, Upcoming Nearby, and app navigation."
+					alt="A show page in the LiveMusicLocal app: Michael Lyn Hudson and the Pump Handle Vandals at Double Bar Saloon in Midland, with the date, time, price and buttons for directions, band and venue."
 					class="block w-full max-w-[390px] h-auto mx-auto rounded-xl border border-outline-variant/50 shadow-xl"
 				/>
-				<figcaption class="mt-4 mx-auto max-w-md font-body text-sm text-on-surface-variant">Screenshot of the public beta, captured November 8, 2026. This is a static preview; listings and availability may change. Check current details in the app.</figcaption>
+				<figcaption class="mt-4 mx-auto max-w-md font-body text-sm text-on-surface-variant">Screenshot of the public beta, captured December 30, 2026. This is a static preview; listings and availability may change. Check current details in the app.</figcaption>
 			</figure>
 		</section>
 

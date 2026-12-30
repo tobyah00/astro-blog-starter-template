@@ -4,7 +4,7 @@ Astro and Tailwind marketing pages for LiveMusicLocal’s public beta.
 
 - Website: https://livemusiclocal.com
 - Separate beta app: https://app.livemusiclocal.com (not implemented in this repository)
-- Pages: home, about, contact, sponsorship, privacy, and terms
+- Pages: home, one per city, about, contact, sponsorship, privacy, and terms
 - Contact, sponsorship, and beta update forms submit to Formspree. Delivery and mailing-list operations are configured outside this repository.
 
 ## Local development
@@ -23,13 +23,14 @@ Astro serves development pages at http://localhost:4321.
 ```sh
 npm run build
 npm run check
+npm run test:worker
 npx playwright install chromium
 npm test
 npm run test:production
 npm audit
 ```
 
-Browser tests cover keyboard dialog behavior, mobile navigation, page metadata, privacy revision text, all six routes, desktop/mobile theme styling, image assets, sitemap, and 404 behavior. `npm test` starts Astro development; `npm run test:production` builds and starts **local-only** Wrangler static-asset serving on http://127.0.0.1:8787. Neither submits forms, tests the separate app, nor deploys.
+Browser tests cover keyboard dialog behavior, mobile navigation, page metadata, privacy revision text, all routes, desktop/mobile theme styling, image assets, sitemap, and 404 behavior. `npm test` starts Astro development; `npm run test:production` builds and starts **local-only** Wrangler static-asset serving on http://127.0.0.1:8787. Neither submits forms, tests the separate app, nor deploys.
 
 `npm run check` runs Astro diagnostics and TypeScript without any deployment commands. Build output is generated in `dist/`. `npm run preview` uses Astro preview; `npm run serve:local` serves an existing build through local Wrangler.
 
@@ -43,7 +44,9 @@ Browser tests cover keyboard dialog behavior, mobile navigation, page metadata, 
 - `tailwind.config.mjs`: theme colors and fonts
 - `astro.config.mjs`: canonical website origin and sitemap integration
 - `postcss.config.mjs` and `src/styles/global.css`: Tailwind 3 and Autoprefixer pipeline
-- `wrangler.json`: Cloudflare Workers static assets (no Worker script entrypoint)
+- `src/cities.json`: the cities covered. Adding one creates its page at `/live-music/<slug>/`, its links and its sitemap entry. The slug must be `<city>-<state>` in lower case, because shows are matched to it from their venue's address
+- `worker/`: fills the home and city pages with current shows from the app's public listings when they're opened, kept for 5 minutes. If the listings can't be read, the page is served as built
+- `wrangler.json`: Cloudflare Workers static assets. Only `/` and `/live-music/*` run the worker
 
 There is no blog, RSS route, or content collection currently implemented. Google Fonts are requested remotely; website forms are processed by Formspree. Keep the privacy notice accurate when integrations change, and update its revision date only when the notice changes.
 
@@ -56,6 +59,8 @@ For a separately approved production release, the existing commands are `npm run
 The configured canonical origin is `https://livemusiclocal.com`; the external app link is centralized in `src/consts.ts`. Changing either value does not provision DNS, bind a custom domain, or deploy the separate app. Do not change hosting or domain settings as part of routine page edits.
 
 ## Astro 7 / static-assets migration
+
+This section records the November 2026 migration. A small worker script was added later; see `worker/` above.
 
 This repository now uses Astro 7.4.7, sitemap 3.7.4, and Wrangler 4.158.0. Astro 7 brings Vite 8 and the Rust compiler. `compressHTML: true` explicitly preserves the previous inline whitespace behavior. Tailwind remains at 3.4.19 with its existing theme and classes, processed through PostCSS instead of the deprecated Astro integration; this is **not** a Tailwind 4 migration.
 

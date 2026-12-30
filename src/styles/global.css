@@ -1,3 +1,35 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Shows and venues. The worker writes these, so they can't use Tailwind's
+   classes, which are only kept when found in src/. */
+.show-list a {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  gap: 0 1rem;
+  align-items: center;
+  padding: 0.875rem 0.5rem;
+  border-bottom: 1px solid #4b4452;
+  font-family: var(--font-body);
+  color: #cdc3d4;
+  text-align: left;
+}
+.show-list a:hover { background: rgba(218, 185, 255, 0.08); }
+.show-day { color: #f7d22e; font-weight: 600; white-space: nowrap; }
+.show-what strong { display: block; color: #e8e0ea; font-weight: 600; overflow-wrap: anywhere; }
+.show-more { font-size: 0.875rem; text-align: right; }
+@media (max-width: 560px) {
+  .show-list a { grid-template-columns: 6.25rem 1fr; }
+  .show-more { grid-column: 2; text-align: left; }
+}
+.venue-list { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.venue-list a {
+  display: block;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #4b4452;
+  border-radius: 0.25rem;
+  font-family: var(--font-body);
+  color: #dab9ff;
+}
+.venue-list a:hover { background: rgba(218, 185, 255, 0.1); }

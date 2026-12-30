@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import cities from '../../cities.json';
+import { APP_URL } from '../../consts';
+
+export function getStaticPaths() {
+	return cities.map((city) => ({ params: { city: city.slug }, props: { city } }));
+}
+
+const { city } = Astro.props;
+const place = `${city.name}, ${city.state}`;
+const others = cities.filter((c) => c.slug !== city.slug);
+---
+
+<Layout
+	title={`Live Music in ${place}: Upcoming Shows | LiveMusicLocal`}
+	showNav={true}
+	description={`See who's playing in ${city.name}, ${city.stateName}. Upcoming shows with dates, times and prices, plus the local venues and bands behind them.`}
+>
+	<main class="flex-grow flex flex-col items-center px-4 py-8 sm:py-12 relative overflow-hidden bg-[#121212]">
+		<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+		<div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col gap-10">
+			<div>
+				<h1 class="font-display text-4xl md:text-6xl text-primary uppercase tracking-wider">Live Music in {place.replace(' ', '\u00a0')}</h1>
+				<p class="mt-4 font-body text-lg text-on-surface-variant">
+					Who's playing in {city.name}, {city.stateName}, and where. The list updates as venues and bands add shows.
+				</p>
+			</div>
+
+			<section aria-labelledby="shows-title">
+				<h2 id="shows-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">Upcoming shows</h2>
+				<!-- The worker fills this in when the page is opened. -->
+				<div data-shows={city.slug}>
+					<p class="font-body text-on-surface-variant">
+						<a href={APP_URL} class="text-primary underline">See what's coming up in the app</a>.
+					</p>
+				</div>
+			</section>
+
+			<section aria-labelledby="venues-title">
+				<h2 id="venues-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">Live music venues in {city.name}</h2>
+				<div data-venues={city.slug}>
+					<p class="font-body text-on-surface-variant">
+						<a href={APP_URL} class="text-primary underline">Browse venues in the app</a>.
+					</p>
+				</div>
+			</section>
+
+			<section class="font-body text-on-surface-variant" aria-labelledby="add-title">
+				<h2 id="add-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">Play or host live music here?</h2>
+				<p>
+					Bands and venues can manage their own page and shows for free.
+					<a href={APP_URL} class="text-primary underline">Open the app</a> to get started, or
+					<a href="/contact" class="text-primary underline">contact us</a>.
+				</p>
+				{others.length > 0 && (
+					<p class="mt-4">
+						Live music nearby:
+						{others.map((c, i) => <Fragment>{i > 0 && ', '} <a href={`/live-music/${c.slug}/`} class="text-primary underline">{c.name}, {c.state}</a></Fragment>)}
+					</p>
+				)}
+			</section>
+		</div>
+	</main>
+</Layout>

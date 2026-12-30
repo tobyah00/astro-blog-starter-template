@@ -1,4 +1,6 @@
 ---
+import cities from '../cities.json';
+
 const currentYear = new Date().getFullYear();
 ---
 <footer class="w-full border-t border-outline-variant/30 bg-surface-container/40 mt-auto py-8">
@@ -6,7 +8,10 @@ const currentYear = new Date().getFullYear();
         <div class="text-on-surface-variant font-body text-sm">
             &copy; {currentYear} LiveMusicLocal. All rights reserved.
         </div>
-        <div class="flex gap-6">
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-3">
+            {cities.map((city) => (
+                <a href={`/live-music/${city.slug}/`} class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm">Live Music in {city.name}</a>
+            ))}
             <a href="/privacy" class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm">Privacy Policy</a>
             <a href="/terms" class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm">Terms of Service</a>
         </div>
