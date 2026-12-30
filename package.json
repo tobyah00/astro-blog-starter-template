@@ -35,6 +35,7 @@
     "dev": "astro dev",
     "preview": "astro preview",
     "test": "playwright test",
+    "test:worker": "node --test worker/*.test.js",
     "serve:local": "wrangler dev --local --ip 127.0.0.1 --port 8787",
     "test:production": "npm run build && TEST_PRODUCTION=1 playwright test"
   },

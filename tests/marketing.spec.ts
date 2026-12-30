@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+const routes = ['/', '/about', '/contact', '/sponsor', '/privacy', '/terms', '/live-music/midland-tx/', '/live-music/odessa-tx/'];
+
 test('updates dialog contains focus, closes with Escape, and restores focus', async ({ page }) => {
   await page.goto('/');
   const trigger = page.getByRole('button', { name: 'Get Updates' });
@@ -42,7 +44,7 @@ test('mobile menu reports state and Escape restores focus', async ({ page }) => 
 
 test('all pages expose canonical and social metadata with distinct descriptions', async ({ page }) => {
   const descriptions = new Set<string>();
-  for (const route of ['/', '/about', '/contact', '/sponsor', '/privacy', '/terms']) {
+  for (const route of routes) {
     await page.goto(route);
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
     expect(canonical).toBe(`https://livemusiclocal.com${new URL(page.url()).pathname}`);
@@ -54,7 +56,7 @@ test('all pages expose canonical and social metadata with distinct descriptions'
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://livemusiclocal.com/images/logo-hero.webp');
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
   }
-  expect(descriptions.size).toBe(6);
+  expect(descriptions.size).toBe(routes.length);
 });
 
 test('privacy discloses providers and has a stable revision', async ({ page }) => {
@@ -68,7 +70,7 @@ test('privacy discloses providers and has a stable revision', async ({ page }) =
 test('all routes retain Tailwind styling and real image assets at desktop and mobile sizes', async ({ page }) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const route of ['/', '/about', '/contact', '/sponsor', '/privacy', '/terms']) {
+    for (const route of routes) {
       const response = await page.goto(route);
       expect(response?.status()).toBe(200);
       await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(218, 185, 255)');
@@ -86,7 +88,7 @@ test('all routes retain Tailwind styling and real image assets at desktop and mo
 
 test('public assets and production sitemap are served; unknown paths are real 404s', async ({ request }) => {
   // The sitemap integration generates XML during build, not in Astro dev.
-  const paths = ['/favicon.ico', '/images/logo-hero.webp'];
+  const paths = ['/favicon.ico', '/robots.txt', '/images/logo-hero.webp'];
   if (process.env.TEST_PRODUCTION === '1') paths.push('/sitemap-index.xml', '/sitemap-0.xml');
   for (const path of paths) {
     const response = await request.get(path);
@@ -137,4 +139,14 @@ test('genuine app screenshot is below the hero, responsive and lazy loaded', asy
     await expect(section).toContainText('static preview');
     expect(await page.locator('body').evaluate(el => el.scrollWidth <= window.innerWidth)).toBeTruthy();
   }
+});
+
+test('city pages name their city, link to each other and always offer the app', async ({ page }) => {
+  await page.goto('/live-music/midland-tx/');
+  await expect(page).toHaveTitle(/Live Music in Midland, TX/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Live Music in Midland, TX');
+  // The built page's link to the app, or the shows the worker put in its place.
+  await expect(page.locator('[data-shows="midland-tx"] a').first()).toHaveAttribute('href', /^https:\/\/app\.livemusiclocal\.com/);
+  await page.getByRole('main').getByRole('link', { name: 'Odessa, TX' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Live Music in Odessa, TX');
 });
