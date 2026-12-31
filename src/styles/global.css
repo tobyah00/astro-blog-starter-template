@@ -90,6 +90,8 @@
 .sponsor-about { margin-top: 0.5rem; overflow-wrap: anywhere; }
 .sponsor-links { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 .sponsor-links a { color: #dab9ff; text-decoration: underline; }
+a.sponsor-logo:hover { box-shadow: 0 0 0 3px #dab9ff; }
+.sponsor-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
 @media (max-width: 560px) {
   .sponsor { flex-direction: column; gap: 0.875rem; }
 }

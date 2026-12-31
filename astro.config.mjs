@@ -7,5 +7,5 @@ export default defineConfig({
   output: "static",
   // Retain pre-v7 HTML whitespace behavior around inline links.
   compressHTML: true,
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes("/thanks/") })],
 });

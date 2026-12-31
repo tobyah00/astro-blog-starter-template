@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FormBasics from '../components/FormBasics.astro';
 import { EMAIL, PHONE, PHONE_LINK } from '../consts';
 ---
 
@@ -21,6 +22,7 @@ import { EMAIL, PHONE, PHONE_LINK } from '../consts';
 
 			<div class="glass-panel p-8 rounded-xl border border-outline-variant/30 backdrop-blur-xl bg-surface-container/40">
                 <form action="https://formspree.io/f/xzdonjnv" method="POST" class="flex flex-col gap-6">
+                    <FormBasics kind="contact" subject="Contact message from livemusiclocal.com" />
 
                     <div class="flex flex-col gap-2">
                         <label for="name" class="font-label text-on-surface text-sm uppercase tracking-wider">Name</label>

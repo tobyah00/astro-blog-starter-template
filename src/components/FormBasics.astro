@@ -1,0 +1,64 @@
+---
+/**
+ * What every form needs: a label for our inbox, a trap for spam bots and our
+ * own thank-you page. Put it first inside the <form>.
+ *
+ * Formspree charges for sending people to another page, so the script below
+ * sends the form and moves on itself. Without it, or if Formspree refuses it
+ * (when its captcha is on, for one), the form posts the normal way and people
+ * see Formspree's own page.
+ */
+interface Props {
+	kind: 'contact' | 'sponsor' | 'updates';
+	/** The subject of the email we get. */
+	subject: string;
+}
+const { kind, subject } = Astro.props;
+---
+
+<input type="hidden" name="form" value={kind} data-thanks={`/thanks/${kind}/`} />
+<input type="hidden" name="_subject" value={subject} />
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+<p data-form-error role="alert" class="hidden font-body text-error"></p>
+
+<script>
+	for (const marker of document.querySelectorAll<HTMLInputElement>('input[data-thanks]')) {
+		const form = marker.form;
+		const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+		const problem = form?.querySelector<HTMLElement>('[data-form-error]');
+		if (!form || !button || !problem) continue;
+		const label = button.textContent;
+		const ready = () => {
+			button.disabled = false;
+			button.textContent = label;
+		};
+		const say = (text: string) => {
+			problem.textContent = text;
+			problem.classList.remove('hidden');
+			ready();
+		};
+		// Coming back with the back button shows the page as it was left.
+		window.addEventListener('pageshow', ready);
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			if (button.disabled) return;
+			button.disabled = true;
+			button.textContent = 'Sending…';
+			problem.classList.add('hidden');
+			let answer: Response;
+			try {
+				answer = await fetch(form.action, {
+					method: 'POST',
+					headers: { Accept: 'application/json' },
+					body: new FormData(form),
+				});
+			} catch {
+				say("That didn't send. Check your connection and try again.");
+				return;
+			}
+			if (answer.ok) window.location.assign(marker.dataset.thanks!);
+			else if (answer.status === 422) say('Please check your email address and try again.');
+			else form.submit();
+		});
+	}
+</script>

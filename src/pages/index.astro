@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FormBasics from '../components/FormBasics.astro';
 import { APP_URL } from '../consts';
 import cities from '../cities.json';
 
@@ -96,6 +97,15 @@ const places = cities.map((city) => city.name).join(' & ');
 			<a href="/venues-and-bands/" class="mt-5 inline-block px-6 py-3 text-primary font-body font-medium rounded border border-outline-variant hover:bg-primary/10 transition-colors">See how it works</a>
 		</section>
 
+		<section aria-labelledby="sponsors-title" class="relative z-10 w-full max-w-3xl mx-auto mt-12 md:mt-16 text-center">
+			<h2 id="sponsors-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-5">Thanks to our sponsors</h2>
+			<!-- The worker puts their logos here when the page is opened. -->
+			<div data-sponsor-row></div>
+			<p class="mt-5 font-body text-on-surface-variant">
+				<a href="/sponsors/" class="text-primary underline">Meet our sponsors</a> or <a href="/sponsor/" class="text-primary underline">become one</a>
+			</p>
+		</section>
+
 		<section aria-labelledby="app-preview-title" class="relative z-10 w-full max-w-2xl mx-auto mt-12 md:mt-16 text-center">
 			<h2 id="app-preview-title" class="font-display text-3xl md:text-4xl text-primary uppercase tracking-wider">A Look Inside the App</h2>
 			<p class="mt-3 text-on-surface-variant font-body">Every show has its own page with the date, price and directions, ready to share.</p>
@@ -128,6 +138,7 @@ const places = cities.map((city) => city.name).join(' & ');
 				<p id="notify-description" class="text-on-surface-variant mb-6 font-body">Enter your email and we'll let you know about new features and when the iOS and Android apps launch.</p>
 
 				<form action="https://formspree.io/f/xzdonjnv" method="POST" class="flex flex-col gap-4">
+					<FormBasics kind="updates" subject="Email updates sign-up from livemusiclocal.com" />
 					<label for="updates-email" class="font-label text-on-surface">Email address</label>
 					<input
 						id="updates-email"
