@@ -9,21 +9,58 @@ const places = cities.map((city) => city.name).join(' and ');
 const groups = [
 	{
 		name: 'For venues',
-		items: [
-			'Your own page with photos, hours, links and upcoming shows',
-			'Booking requests from bands, with rules you set',
-			'Shows brought in from your Google Calendar',
-			'Updates you can send to people who follow you',
+		parts: [
+			{
+				title: 'Get found',
+				items: [
+					'Your own page with photos, hours, links and upcoming shows',
+					'A check-in poster for the door: fans scan it to check in and follow you, and you see how many came',
+					'Updates you can send to people who follow you',
+				],
+			},
+			{
+				title: 'Book shows',
+				items: [
+					'Booking requests from bands, with rules you set',
+					'Offers with the date, pay and cover price. When the band accepts, the show goes on your schedule and page',
+					'Shows brought in from your Google Calendar',
+				],
+			},
+			{
+				title: 'Run the show',
+				items: [
+					"Show advances: get each band's load-in, stage plot and tech needs before the show. Bands don't need an account to fill one in",
+					'A read-only link for your sound engineer',
+				],
+			},
 		],
 	},
 	{
 		name: 'For bands',
-		items: [
-			'Your own page with photos, music, links and upcoming shows',
-			'A press kit you can send to venues as a link or PDF',
-			'A way to pitch venues for open dates',
-			'Gigs brought in from your Google Calendar',
-			'Updates you can send to people who follow you',
+		parts: [
+			{
+				title: 'Get found',
+				items: [
+					'Your own page with photos, music, links and upcoming shows',
+					'Reviews from venues and fans',
+					'Updates you can send to people who follow you',
+				],
+			},
+			{
+				title: 'Book shows',
+				items: [
+					'A press kit you can send to venues as a link or PDF',
+					'A way to pitch venues for open dates',
+					'Offers in one place, with the date, pay and details, to accept or decline',
+					'Gigs brought in from your Google Calendar',
+				],
+			},
+			{
+				title: 'Run the show',
+				items: [
+					'A tech rider and stage plot builder: fill it in once, and it carries over to every show advance a venue sends you',
+				],
+			},
 		],
 	},
 ];
@@ -73,9 +110,14 @@ const steps = [
 					{groups.map((group) => (
 						<div class="p-6 rounded-xl border border-outline-variant/30 bg-surface-container/40">
 							<h3 class="font-label font-bold text-xl text-on-surface">{group.name}</h3>
-							<ul class="mt-3 list-disc pl-5 flex flex-col gap-2">
-								{group.items.map((item) => <li>{item}</li>)}
-							</ul>
+							{group.parts.map((part) => (
+								<div class="mt-5">
+									<h4 class="font-label font-bold text-secondary">{part.title}</h4>
+									<ul class="mt-2 list-disc pl-5 flex flex-col gap-2">
+										{part.items.map((item) => <li>{item}</li>)}
+									</ul>
+								</div>
+							))}
 						</div>
 					))}
 				</div>
