@@ -194,6 +194,9 @@ test('venues and bands page explains claiming and how to reach us', async ({ pag
   await expect(page.getByRole('link', { name: 'Find Your Page' })).toHaveAttribute('href', 'https://app.livemusiclocal.com');
   await expect(page.locator('#claim-title + ol > li')).toHaveCount(3);
   await expect(page.locator('#free-note')).toContainText('always be a free option');
+  for (const part of ['Get found', 'Book shows', 'Run the show']) {
+    await expect(page.getByRole('heading', { level: 4, name: part })).toHaveCount(2);
+  }
   for (const path of ['/venues-and-bands/', '/contact/']) {
     await page.goto(path);
     await expect(page.locator('main a[href="tel:+18664322521"]').first()).toContainText('866-432-2521');
