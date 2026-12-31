@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sponsorsFrom, sponsorsHtml, webAddress } from "./sponsors.js";
+import { intro, sponsorsFrom, sponsorsHtml, webAddress } from "./sponsors.js";
 
 const LOGO = "https://firebasestorage.googleapis.com/v0/b/x/o/l.png?alt=media&token=1";
 const data = {
@@ -54,4 +54,12 @@ test("accepts web addresses only", () => {
   assert.equal(webAddress("www.example.com"), "https://www.example.com/");
   assert.equal(webAddress("http://example.com/a?b=1"), "http://example.com/a?b=1");
   for (const bad of ["", null, "TBD", "data:text/html,x", "javascript:alert(1)", "https://"]) assert.equal(webAddress(bad), "");
+});
+
+test("long descriptions are cut to a short intro", () => {
+  assert.equal(intro("Short.\n\nAnd sweet."), "Short. And sweet.");
+  assert.equal(intro(`${"a".repeat(150)}. ${"b ".repeat(200)}`), `${"a".repeat(150)}.`);
+  const cut = intro("word ".repeat(100));
+  assert.ok(cut.length <= 241 && cut.endsWith("word…"));
+  assert.equal(intro(undefined), "");
 });

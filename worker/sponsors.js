@@ -9,6 +9,7 @@ const LEVELS = ["PLATINUM", "GOLD", "SILVER", "BRONZE"];
 /** The levels whose logo is shown. The others show their initials. */
 const LOGO_LEVELS = ["PLATINUM", "GOLD"];
 const LOGO_HOST = "https://firebasestorage.googleapis.com/";
+const MAX_ABOUT = 240;
 const GROUPS = [
   { type: "general", title: "Platform sponsors" },
   { type: "venue", title: "Venue sponsors" },
@@ -16,6 +17,18 @@ const GROUPS = [
 ];
 
 const text = (v) => (typeof v === "string" ? v.trim() : "");
+
+/** The start of a description, on one line. Band bios can run to a page. */
+export function intro(about) {
+  const line = text(about).replace(/\s+/g, " ");
+  if (line.length <= MAX_ABOUT) return line;
+  const start = line.slice(0, MAX_ABOUT);
+  // Ends after a whole sentence when that keeps a fair amount of it.
+  const sentence = start.search(/[.!?][^.!?]*$/);
+  return sentence > MAX_ABOUT / 2
+    ? start.slice(0, sentence + 1)
+    : `${start.slice(0, start.lastIndexOf(" ")).replace(/[,;:\s]+$/, "")}…`;
+}
 
 /** A full web address from what was typed, or "" when it isn't one. */
 export function webAddress(typed) {
@@ -50,7 +63,7 @@ export function sponsorsFrom({ sponsors, artists, venues }) {
       name: text(s.name),
       type: live[s.type] ? s.type : "general",
       level: level(s),
-      about: text(s.description),
+      about: intro(s.description),
       website: webAddress(s.websiteUrl),
       initials: text(s.logo).toUpperCase(),
       logo: LOGO_LEVELS.includes(level(s)) && text(s.logoUrl).startsWith(LOGO_HOST) ? text(s.logoUrl) : "",
@@ -63,7 +76,7 @@ export function sponsorsFrom({ sponsors, artists, venues }) {
       name: text(p.name),
       type,
       level: level(p),
-      about: text(type === "artist" ? p.bio : p.description),
+      about: intro(type === "artist" ? p.bio : p.description),
       website: webAddress(type === "artist" ? p.websiteUrl : p.website),
       initials: initialsOf(text(p.name)),
       logo: "",
