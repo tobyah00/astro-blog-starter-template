@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { EMAIL, PHONE, PHONE_LINK } from '../consts';
 ---
 
 <Layout title="Contact Us - LiveMusicLocal" showNav={true} description="Contact LiveMusicLocal with questions, feedback, or beta bug reports.">
@@ -11,8 +12,12 @@ import Layout from '../layouts/Layout.astro';
 				Contact Us
 			</h1>
             <p class="text-center font-body text-on-surface-variant text-lg">
-                Have a question or want to get in touch? Drop us a line below.
+                Have a question or want to get in touch? Call, email or send a message below.
             </p>
+			<div class="flex flex-col sm:flex-row justify-center gap-3 font-body">
+				<a href={PHONE_LINK} class="px-6 py-3 text-center text-primary font-medium rounded border border-outline-variant hover:bg-primary/10 transition-colors">Call {PHONE}</a>
+				<a href={`mailto:${EMAIL}`} class="px-6 py-3 text-center text-primary font-medium rounded border border-outline-variant hover:bg-primary/10 transition-colors">{EMAIL}</a>
+			</div>
 
 			<div class="glass-panel p-8 rounded-xl border border-outline-variant/30 backdrop-blur-xl bg-surface-container/40">
                 <form action="https://formspree.io/f/xzdonjnv" method="POST" class="flex flex-col gap-6">

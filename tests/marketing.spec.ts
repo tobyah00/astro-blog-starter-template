@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/about', '/contact', '/sponsor', '/sponsors', '/privacy', '/terms', '/live-music/midland-tx/', '/live-music/odessa-tx/'];
+const routes = ['/', '/about', '/contact', '/sponsor', '/sponsors', '/privacy', '/terms', '/venues-and-bands', '/live-music/', '/live-music/midland-tx/', '/live-music/odessa-tx/'];
 
 test('updates dialog contains focus, closes with Escape, and restores focus', async ({ page }) => {
   await page.goto('/');
@@ -181,8 +181,29 @@ test('sponsors page always leads to becoming a sponsor', async ({ page }) => {
 test('the desktop menu fits on one line at its narrowest', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 800 });
   await page.goto('/');
-  await expect(page.getByRole('banner').getByRole('link', { name: 'Our Sponsors' })).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Venues & Bands' })).toBeVisible();
   expect(await page.locator('body').evaluate(el => el.scrollWidth <= window.innerWidth)).toBeTruthy();
-  const app = await page.getByRole('banner').getByRole('link', { name: 'Get the App' }).boundingBox();
+  const app = await page.getByRole('banner').getByRole('link', { name: 'Launch the App' }).boundingBox();
   expect(app!.x + app!.width).toBeLessThanOrEqual(1024);
+});
+
+test('venues and bands page explains claiming and how to reach us', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'See how it works' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('For Venues & Bands');
+  await expect(page.getByRole('link', { name: 'Find Your Page' })).toHaveAttribute('href', 'https://app.livemusiclocal.com');
+  await expect(page.locator('#claim-title + ol > li')).toHaveCount(3);
+  await expect(page.locator('#free-note')).toContainText('always be a free option');
+  for (const path of ['/venues-and-bands/', '/contact/']) {
+    await page.goto(path);
+    await expect(page.locator('main a[href="tel:+18664322521"]').first()).toContainText('866-432-2521');
+    await expect(page.locator('main a[href="mailto:info@livemusiclocal.com"]')).toHaveText('info@livemusiclocal.com');
+  }
+});
+
+test('shows page has a section for every city', async ({ page }) => {
+  await page.goto('/live-music/');
+  for (const slug of ['midland-tx', 'odessa-tx']) {
+    await expect(page.locator(`#${slug} [data-shows="${slug}"] a`).first()).toHaveAttribute('href', /^https:\/\/app\.livemusiclocal\.com/);
+  }
 });
