@@ -21,10 +21,10 @@ const choices = [
 	},
 ];
 const levels = [
-	{ name: 'Platinum', place: 'Listed first', color: '#17deca' },
-	{ name: 'Gold', place: 'Listed after Platinum', color: '#f7d22e' },
-	{ name: 'Silver', place: 'Listed after Gold', color: '#e8e0ea' },
-	{ name: 'Bronze', place: 'Listed after Silver', color: '#ffab40' },
+	{ name: 'Platinum', logo: 'Your logo', place: 'Listed first', color: '#17deca' },
+	{ name: 'Gold', logo: 'Your logo', place: 'Listed after Platinum', color: '#f7d22e' },
+	{ name: 'Silver', logo: 'Your initials', place: 'Listed after Gold', color: '#e8e0ea' },
+	{ name: 'Bronze', logo: 'Your initials', place: 'Listed after Silver', color: '#ffab40' },
 ];
 ---
 
@@ -60,13 +60,14 @@ const levels = [
 			<section aria-labelledby="levels-title" class="flex flex-col gap-6">
 				<div class="text-center">
 					<h2 id="levels-title" class="font-display text-3xl md:text-4xl text-primary uppercase tracking-wider">Sponsorship Levels</h2>
-					<p class="mt-3 mx-auto max-w-2xl font-body text-on-surface-variant">All four levels are open to platform, artist and venue sponsors. Your level sets your badge color and how high you're listed in your group.</p>
+					<p class="mt-3 mx-auto max-w-2xl font-body text-on-surface-variant">All four levels are open to platform, artist and venue sponsors. Platinum and Gold show your logo in the app. Your level also sets your badge color and how high you're listed in your group.</p>
 				</div>
 				<ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
 					{levels.map((level) => (
 						<li class="glass-panel p-5 rounded-xl border text-center" style={`border-color: ${level.color}`}>
 							<h3 class="font-display text-2xl uppercase tracking-wider" style={`color: ${level.color}`}>{level.name}</h3>
-							<p class="mt-2 font-body text-sm text-on-surface-variant">{level.place}</p>
+							<p class="mt-2 font-body text-on-surface">{level.logo}</p>
+							<p class="mt-1 font-body text-sm text-on-surface-variant">{level.place}</p>
 						</li>
 					))}
 				</ul>
