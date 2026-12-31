@@ -153,14 +153,15 @@ test('city pages name their city, link to each other and always offer the app', 
 
 test('sponsor page explains the choices and levels, and the form asks for both', async ({ page }) => {
   await page.goto('/sponsor');
-  for (const name of ['The platform', 'An artist', 'A venue', 'Platinum', 'Gold', 'Silver', 'Bronze']) {
+  for (const name of ['The platform', 'An artist', 'A venue', 'Money', 'Products', 'Services', 'Platinum', 'Gold', 'Silver', 'Bronze']) {
     await expect(page.getByRole('heading', { level: 3, name, exact: true })).toBeVisible();
   }
   await page.getByRole('link', { name: 'Ask About Sponsoring' }).click();
   await expect(page.getByRole('heading', { name: "Let's Talk" })).toBeInViewport();
   await page.getByLabel("I'd Like to Sponsor").selectOption('A venue');
   await page.getByLabel('Level', { exact: true }).selectOption('Gold');
+  await page.getByLabel("How I'd Like to Help").selectOption('Products');
   await page.getByLabel('Artist or Venue Name (Optional)').fill('Example Venue');
   const sent = await page.locator('#inquiry form').evaluate(el => Object.fromEntries(new FormData(el as HTMLFormElement)));
-  expect(sent).toMatchObject({ interest: 'A venue', level: 'Gold', sponsoring: 'Example Venue' });
+  expect(sent).toMatchObject({ interest: 'A venue', level: 'Gold', support: 'Products', sponsoring: 'Example Venue' });
 });
