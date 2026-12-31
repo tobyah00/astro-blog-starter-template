@@ -33,3 +33,63 @@
   color: #dab9ff;
 }
 .venue-list a:hover { background: rgba(218, 185, 255, 0.1); }
+
+/* Sponsors, also written by the worker. Colors match the app's levels. */
+.sponsor-group + .sponsor-group { margin-top: 2.5rem; }
+.sponsor-group h2 {
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e8e0ea;
+}
+.sponsor-group ul { display: grid; gap: 1rem; }
+.sponsor {
+  --level: #ffab40;
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--level);
+  border-radius: 0.75rem;
+  background: rgba(26, 26, 26, 0.4);
+  font-family: var(--font-body);
+  color: #cdc3d4;
+}
+.sponsor-platinum { --level: #17deca; }
+.sponsor-gold { --level: #f7d22e; }
+.sponsor-silver { --level: #e8e0ea; }
+.sponsor > div { min-width: 0; }
+.sponsor-logo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9rem;
+  height: 5.5rem;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  background: #fff;
+}
+.sponsor-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sponsor-initials {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid var(--level);
+  border-radius: 50%;
+  font-family: var(--font-label);
+  font-weight: 700;
+  color: var(--level);
+}
+.sponsor h3 { font-family: var(--font-label); font-size: 1.25rem; font-weight: 700; color: #e8e0ea; overflow-wrap: anywhere; }
+.sponsor-level { font-size: 0.875rem; font-weight: 600; color: var(--level); }
+.sponsor-about { margin-top: 0.5rem; white-space: pre-line; overflow-wrap: anywhere; }
+.sponsor-links { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.sponsor-links a { color: #dab9ff; text-decoration: underline; }
+@media (max-width: 560px) {
+  .sponsor { flex-direction: column; gap: 0.875rem; }
+}

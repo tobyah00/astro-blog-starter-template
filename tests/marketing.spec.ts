@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const routes = ['/', '/about', '/contact', '/sponsor', '/privacy', '/terms', '/live-music/midland-tx/', '/live-music/odessa-tx/'];
+const routes = ['/', '/about', '/contact', '/sponsor', '/sponsors', '/privacy', '/terms', '/live-music/midland-tx/', '/live-music/odessa-tx/'];
 
 test('updates dialog contains focus, closes with Escape, and restores focus', async ({ page }) => {
   await page.goto('/');
@@ -78,7 +78,9 @@ test('all routes retain Tailwind styling and real image assets at desktop and mo
       expect(await page.locator('body').evaluate(el => el.scrollWidth <= window.innerWidth)).toBeTruthy();
       for (const image of await page.locator('img').all()) {
         await expect(image).toBeVisible();
-        expect(await image.evaluate(el => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)).toBeTruthy();
+        await image.scrollIntoViewIfNeeded();
+        // Sponsor logos come from the app's storage, so give them a moment.
+        await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).complete && (el as HTMLImageElement).naturalWidth > 0)).toBeTruthy();
       }
       if (width === 390) await expect(page.getByRole('button', { name: 'Open main menu' })).toBeVisible();
       else await expect(page.getByRole('button', { name: 'Open main menu' })).not.toBeVisible();
@@ -164,4 +166,22 @@ test('sponsor page explains the choices and levels, and the form asks for both',
   await page.getByLabel('Artist or Venue Name (Optional)').fill('Example Venue');
   const sent = await page.locator('#inquiry form').evaluate(el => Object.fromEntries(new FormData(el as HTMLFormElement)));
   expect(sent).toMatchObject({ interest: 'A venue', level: 'Gold', support: 'Products', sponsoring: 'Example Venue' });
+});
+
+test('sponsors page always leads to becoming a sponsor', async ({ page }) => {
+  await page.goto('/sponsors/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Our Sponsors');
+  // The built page's link to the app, or the sponsors the worker put there.
+  await expect(page.locator('[data-sponsors] a').first()).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: 'Become a Sponsor' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Become a Sponsor');
+});
+
+test('the desktop menu fits on one line at its narrowest', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto('/');
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Our Sponsors' })).toBeVisible();
+  expect(await page.locator('body').evaluate(el => el.scrollWidth <= window.innerWidth)).toBeTruthy();
+  const app = await page.getByRole('banner').getByRole('link', { name: 'Get the App' }).boundingBox();
+  expect(app!.x + app!.width).toBeLessThanOrEqual(1024);
 });

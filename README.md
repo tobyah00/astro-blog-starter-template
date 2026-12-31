@@ -4,7 +4,7 @@ Astro and Tailwind marketing pages for LiveMusicLocal’s public beta.
 
 - Website: https://livemusiclocal.com
 - Separate beta app: https://app.livemusiclocal.com (not implemented in this repository)
-- Pages: home, one per city, about, contact, sponsorship, privacy, and terms
+- Pages: home, one per city, about, contact, sponsors, sponsorship, privacy, and terms
 - Contact, sponsorship, and beta update forms submit to Formspree. Delivery and mailing-list operations are configured outside this repository.
 
 ## Local development
@@ -45,8 +45,8 @@ Browser tests cover keyboard dialog behavior, mobile navigation, page metadata, 
 - `astro.config.mjs`: canonical website origin and sitemap integration
 - `postcss.config.mjs` and `src/styles/global.css`: Tailwind 3 and Autoprefixer pipeline
 - `src/cities.json`: the cities covered. Adding one creates its page at `/live-music/<slug>/`, its links and its sitemap entry. The slug must be `<city>-<state>` in lower case, because shows are matched to it from their venue's address
-- `worker/`: fills the home and city pages with current shows from the app's public listings when they're opened, kept for 5 minutes. If the listings can't be read, the page is served as built
-- `wrangler.json`: Cloudflare Workers static assets. Only `/` and `/live-music/*` run the worker
+- `worker/`: fills the home and city pages with current shows, and `/sponsors/` with current sponsors, from the app's public records when they're opened, kept for 5 minutes. If they can't be read, the page is served as built
+- `wrangler.json`: Cloudflare Workers static assets. Only `/`, `/live-music/*` and `/sponsors/*` run the worker
 
 There is no blog, RSS route, or content collection currently implemented. Google Fonts are requested remotely; website forms are processed by Formspree. Keep the privacy notice accurate when integrations change, and update its revision date only when the notice changes.
 
