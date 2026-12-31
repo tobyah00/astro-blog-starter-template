@@ -183,7 +183,7 @@ test('the desktop menu fits on one line at its narrowest', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('banner').getByRole('link', { name: 'Venues & Bands' })).toBeVisible();
   expect(await page.locator('body').evaluate(el => el.scrollWidth <= window.innerWidth)).toBeTruthy();
-  const app = await page.getByRole('banner').getByRole('link', { name: 'Get the App' }).boundingBox();
+  const app = await page.getByRole('banner').getByRole('link', { name: 'Launch the App' }).boundingBox();
   expect(app!.x + app!.width).toBeLessThanOrEqual(1024);
 });
 
@@ -193,10 +193,11 @@ test('venues and bands page explains claiming and how to reach us', async ({ pag
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('For Venues & Bands');
   await expect(page.getByRole('link', { name: 'Find Your Page' })).toHaveAttribute('href', 'https://app.livemusiclocal.com');
   await expect(page.locator('#claim-title + ol > li')).toHaveCount(3);
+  await expect(page.locator('#free-note')).toContainText('always be a free option');
   for (const path of ['/venues-and-bands/', '/contact/']) {
     await page.goto(path);
     await expect(page.locator('main a[href="tel:+18664322521"]').first()).toContainText('866-432-2521');
-    await expect(page.locator('main a[href="mailto:toby@higgincock.com"]')).toHaveText('toby@higgincock.com');
+    await expect(page.locator('main a[href="mailto:info@livemusiclocal.com"]')).toHaveText('info@livemusiclocal.com');
   }
 });
 

@@ -68,7 +68,7 @@ const steps = [
 			</div>
 
 			<section aria-labelledby="get-title">
-				<h2 id="get-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">What you get for free</h2>
+				<h2 id="get-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">What you get for free<a href="#free-note" class="text-secondary" aria-label="See the note about free features">*</a></h2>
 				<div class="grid gap-4 md:grid-cols-2">
 					{groups.map((group) => (
 						<div class="p-6 rounded-xl border border-outline-variant/30 bg-surface-container/40">
@@ -103,6 +103,10 @@ const steps = [
 					Call Toby at <a href={PHONE_LINK} class="text-primary underline whitespace-nowrap">{PHONE}</a> or email <a href={`mailto:${EMAIL}`} class="text-primary underline">{EMAIL}</a>.
 				</p>
 			</section>
+
+			<p id="free-note" class="text-sm scroll-mt-24">
+				<span class="text-secondary">*</span> There will always be a free option. After the beta, some features may be available only to sponsors. We'll let you know before anything changes.
+			</p>
 		</div>
 	</main>
 </Layout>
