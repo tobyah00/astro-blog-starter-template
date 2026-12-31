@@ -42,6 +42,9 @@ export function webAddress(typed) {
   }
 }
 
+/** The logo to show, or "" when the level or the link doesn't allow it. */
+const logoOf = (level, url) => (LOGO_LEVELS.includes(level) && text(url).startsWith(LOGO_HOST) ? text(url) : "");
+
 const initialsOf = (name) => name.split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
 
 const pageOf = (type, id) => (hasPage(id) ? `${APP}/${type === "artist" ? "band" : "venue"}/${id}` : "");
@@ -66,7 +69,7 @@ export function sponsorsFrom({ sponsors, artists, venues }) {
       about: intro(s.description),
       website: webAddress(s.websiteUrl),
       initials: text(s.logo).toUpperCase(),
-      logo: LOGO_LEVELS.includes(level(s)) && text(s.logoUrl).startsWith(LOGO_HOST) ? text(s.logoUrl) : "",
+      logo: logoOf(level(s), s.logoUrl),
       page: backed ? pageOf(s.type, backed.id) : "",
       pageLabel: backed ? `Sponsoring ${text(backed.name)}` : "",
     };
@@ -79,7 +82,7 @@ export function sponsorsFrom({ sponsors, artists, venues }) {
       about: intro(type === "artist" ? p.bio : p.description),
       website: webAddress(type === "artist" ? p.websiteUrl : p.website),
       initials: initialsOf(text(p.name)),
-      logo: "",
+      logo: logoOf(level(p), p.sponsorLogoUrl),
       page: pageOf(type, p.id),
       pageLabel: type === "artist" ? "See their shows" : "See shows here",
     })));
@@ -121,8 +124,8 @@ export function sponsorsHtml(sponsors) {
 export async function loadSponsors() {
   const [sponsors, artists, venues] = await Promise.all([
     query("sponsors", ["name", "type", "description", "websiteUrl", "logo", "logoUrl", "sponsorLevel", "associatedEntityId"]),
-    query("artists", ["name", "status", "isSponsor", "sponsorLevel", "bio", "websiteUrl"]),
-    query("venues", ["name", "approvalStatus", "isSponsor", "sponsorLevel", "description", "socialLinks.website"]),
+    query("artists", ["name", "status", "isSponsor", "sponsorLevel", "sponsorLogoUrl", "bio", "websiteUrl"]),
+    query("venues", ["name", "approvalStatus", "isSponsor", "sponsorLevel", "sponsorLogoUrl", "description", "socialLinks.website"]),
   ]);
   return sponsorsFrom({
     sponsors,
