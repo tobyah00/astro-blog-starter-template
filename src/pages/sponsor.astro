@@ -1,20 +1,92 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import cities from '../cities.json';
+
+const places = cities.map((city) => city.name).join(' and ');
+
+// These match the app's SPONSORS tab and the badges on artist and venue pages.
+// Only promise what the app really shows.
+const choices = [
+	{
+		name: 'The platform',
+		text: 'Back LiveMusicLocal itself and the whole local scene. You appear in the first group on the Sponsors page.',
+	},
+	{
+		name: 'An artist',
+		text: 'Pick a local band or musician. Their page shows a "Sponsored by" badge with your name, and your listing links to them.',
+	},
+	{
+		name: 'A venue',
+		text: 'Pick a place that hosts live music. Its page shows a "Sponsored by" badge with your name, and your listing links to it.',
+	},
+];
+const levels = [
+	{ name: 'Platinum', place: 'Listed first', color: '#17deca' },
+	{ name: 'Gold', place: 'Listed after Platinum', color: '#f7d22e' },
+	{ name: 'Silver', place: 'Listed after Gold', color: '#e8e0ea' },
+	{ name: 'Bronze', place: 'Listed after Silver', color: '#ffab40' },
+];
 ---
 
-<Layout title="Become a Sponsor - LiveMusicLocal" showNav={true} description="Explore sponsorship opportunities and connect with LiveMusicLocal about reaching local music fans.">
+<Layout title="Become a Sponsor - LiveMusicLocal" showNav={true} description={`Sponsor LiveMusicLocal, a local artist or a venue in ${places}, Texas. See the four sponsorship levels and what every sponsor gets.`}>
 	<main class="flex-grow flex flex-col items-center justify-start p-8 relative overflow-hidden bg-[#121212]">
 		<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
 
-		<div class="relative z-10 w-full max-w-2xl mx-auto flex flex-col gap-8">
-			<h1 class="font-display text-4xl md:text-6xl text-primary uppercase tracking-wider text-center">
-				Partner With Us
-			</h1>
-            <p class="text-center font-body text-on-surface-variant text-lg">
-                Interested in reaching local music fans? Let's talk about sponsorship opportunities.
-            </p>
+		<div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col gap-12">
+			<div class="flex flex-col items-center gap-6 text-center">
+				<h1 class="font-display text-4xl md:text-6xl text-primary uppercase tracking-wider">
+					Become a Sponsor
+				</h1>
+				<p class="font-body text-on-surface-variant text-lg max-w-2xl">
+					Put your business in front of people looking for live music in {places}. Sponsor the platform, a local artist or a venue.
+				</p>
+				<a href="#inquiry" class="px-8 py-4 bg-primary text-on-primary font-display text-lg uppercase tracking-wider rounded hover:bg-primary-container transition-colors">
+					Ask About Sponsoring
+				</a>
+			</div>
 
-			<div class="glass-panel p-8 rounded-xl border border-outline-variant/30 backdrop-blur-xl bg-surface-container/40">
+			<section aria-labelledby="choices-title" class="flex flex-col gap-6">
+				<h2 id="choices-title" class="font-display text-3xl md:text-4xl text-primary uppercase tracking-wider text-center">Choose What to Sponsor</h2>
+				<div class="grid gap-4 md:grid-cols-3">
+					{choices.map((choice) => (
+						<div class="glass-panel p-6 rounded-xl border border-outline-variant/30">
+							<h3 class="font-label font-bold text-xl text-on-surface">{choice.name}</h3>
+							<p class="mt-2 font-body text-on-surface-variant">{choice.text}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section aria-labelledby="levels-title" class="flex flex-col gap-6">
+				<div class="text-center">
+					<h2 id="levels-title" class="font-display text-3xl md:text-4xl text-primary uppercase tracking-wider">Sponsorship Levels</h2>
+					<p class="mt-3 mx-auto max-w-2xl font-body text-on-surface-variant">All four levels are open to platform, artist and venue sponsors. Your level sets your badge color and how high you're listed in your group.</p>
+				</div>
+				<ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+					{levels.map((level) => (
+						<li class="glass-panel p-5 rounded-xl border text-center" style={`border-color: ${level.color}`}>
+							<h3 class="font-display text-2xl uppercase tracking-wider" style={`color: ${level.color}`}>{level.name}</h3>
+							<p class="mt-2 font-body text-sm text-on-surface-variant">{level.place}</p>
+						</li>
+					))}
+				</ul>
+				<div class="glass-panel p-6 rounded-xl border border-outline-variant/30">
+					<h3 class="font-label font-bold text-xl text-on-surface">Every sponsor gets</h3>
+					<ul class="mt-3 list-disc pl-5 flex flex-col gap-2 font-body text-on-surface-variant">
+						<li>A listing on the app's Sponsors page, which anyone can open without an account</li>
+						<li>Your business name and a short description</li>
+						<li>A button to your website</li>
+						<li>A badge showing your level</li>
+					</ul>
+				</div>
+			</section>
+
+			<section id="inquiry" aria-labelledby="inquiry-title" class="w-full max-w-2xl mx-auto flex flex-col gap-6 scroll-mt-24">
+				<div class="text-center">
+					<h2 id="inquiry-title" class="font-display text-3xl md:text-4xl text-primary uppercase tracking-wider">Let's Talk</h2>
+					<p class="mt-3 font-body text-on-surface-variant">Tell us what you have in mind and we'll get back to you about pricing and next steps. Not sure yet? That's fine too.</p>
+				</div>
+				<div class="glass-panel p-6 sm:p-8 rounded-xl border border-outline-variant/30">
                 <form action="https://formspree.io/f/xzdonjnv" method="POST" class="flex flex-col gap-6">
 
                     <div class="flex flex-col md:flex-row gap-6">
@@ -38,14 +110,29 @@ import Layout from '../layouts/Layout.astro';
                         <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body transition-all" />
                     </div>
 
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="flex flex-col gap-2 flex-1">
+                            <label for="interest" class="font-label text-on-surface text-sm uppercase tracking-wider">I'd Like to Sponsor</label>
+                            <select id="interest" name="interest" class="w-full px-4 py-3 rounded bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body transition-all">
+                                <option>Not sure yet</option>
+                                <option>The platform</option>
+                                <option>An artist</option>
+                                <option>A venue</option>
+                                <option>Something else</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2 flex-1">
+                            <label for="level" class="font-label text-on-surface text-sm uppercase tracking-wider">Level</label>
+                            <select id="level" name="level" class="w-full px-4 py-3 rounded bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body transition-all">
+                                <option>Not sure yet</option>
+                                {levels.map((level) => <option>{level.name}</option>)}
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="flex flex-col gap-2">
-                        <label for="interest" class="font-label text-on-surface text-sm uppercase tracking-wider">Sponsorship Interest</label>
-                        <select id="interest" name="interest" class="w-full px-4 py-3 rounded bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body transition-all appearance-none">
-                            <option value="general">General Inquiry</option>
-                            <option value="event">Event Sponsorship</option>
-                            <option value="digital">Digital Advertising</option>
-                            <option value="partnership">Long-term Partnership</option>
-                        </select>
+                        <label for="sponsoring" class="font-label text-on-surface text-sm uppercase tracking-wider">Artist or Venue Name (Optional)</label>
+                        <input type="text" id="sponsoring" name="sponsoring" class="w-full px-4 py-3 rounded bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body transition-all" />
                     </div>
 
                     <div class="flex flex-col gap-2">
@@ -57,7 +144,8 @@ import Layout from '../layouts/Layout.astro';
                         Submit Inquiry
                     </button>
                 </form>
-			</div>
+				</div>
+			</section>
 		</div>
 	</main>
 </Layout>
