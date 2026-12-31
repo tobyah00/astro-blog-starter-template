@@ -12,6 +12,8 @@ const currentYear = new Date().getFullYear();
             {cities.map((city) => (
                 <a href={`/live-music/${city.slug}/`} class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm">Live Music in {city.name}</a>
             ))}
+            <a href="/venues-and-bands/" class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm">For Venues &amp; Bands</a>
+            <a href="/sponsor/" class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm">Become a Sponsor</a>
             <a href="/privacy" class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm">Privacy Policy</a>
             <a href="/terms" class="text-on-surface-variant hover:text-primary transition-colors font-body text-sm">Terms of Service</a>
         </div>

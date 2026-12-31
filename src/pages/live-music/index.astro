@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import cities from '../../cities.json';
+import { APP_URL } from '../../consts';
+
+const places = cities.map((city) => city.name).join(' and ');
+---
+
+<Layout
+	title={`Upcoming Live Music in ${places}, TX | LiveMusicLocal`}
+	showNav={true}
+	description={`Every upcoming show we know about in ${places}, Texas, with dates, times and prices.`}
+>
+	<main class="flex-grow flex flex-col items-center px-4 py-8 sm:py-12 relative overflow-hidden bg-[#121212]">
+		<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+		<div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col gap-10">
+			<div>
+				<h1 class="font-display text-4xl md:text-6xl text-primary uppercase tracking-wider">Upcoming Shows</h1>
+				<p class="mt-4 font-body text-lg text-on-surface-variant">
+					Who's playing in {places}, and where. Tap a show for details and directions.
+				</p>
+				<div class="mt-5 flex flex-wrap gap-3">
+					{cities.map((city) => (
+						<a href={`#${city.slug}`} class="px-5 py-2.5 text-primary font-body font-medium rounded border border-outline-variant hover:bg-primary/10 transition-colors">{city.name}</a>
+					))}
+				</div>
+			</div>
+
+			{cities.map((city) => (
+				<section id={city.slug} aria-labelledby={`${city.slug}-title`} class="scroll-mt-24">
+					<h2 id={`${city.slug}-title`} class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">{city.name}</h2>
+					<!-- The worker fills this in when the page is opened. -->
+					<div data-shows={city.slug}>
+						<p class="font-body text-on-surface-variant">
+							<a href={APP_URL} class="text-primary underline">See what's coming up in the app</a>.
+						</p>
+					</div>
+					<p class="mt-4 font-body">
+						<a href={`/live-music/${city.slug}/`} class="text-primary underline">More about live music in {city.name}</a>
+					</p>
+				</section>
+			))}
+
+			<p class="font-body text-on-surface-variant">
+				Know about a show we missed? <a href={APP_URL} class="text-primary underline">Add it in the app</a>, or <a href="/contact/" class="text-primary underline">tell us</a>.
+			</p>
+		</div>
+	</main>
+</Layout>

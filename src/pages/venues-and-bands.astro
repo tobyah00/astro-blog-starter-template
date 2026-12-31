@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import cities from '../cities.json';
+import { APP_URL, EMAIL, PHONE, PHONE_LINK } from '../consts';
+
+const places = cities.map((city) => city.name).join(' and ');
+
+// Keep these to what the app does today; see its Help & Guides.
+const groups = [
+	{
+		name: 'For venues',
+		items: [
+			'Your own page with photos, hours, links and upcoming shows',
+			'Booking requests from bands, with rules you set',
+			'Shows brought in from your Google Calendar',
+			'Updates you can send to people who follow you',
+		],
+	},
+	{
+		name: 'For bands',
+		items: [
+			'Your own page with photos, music, links and upcoming shows',
+			'A press kit you can send to venues as a link or PDF',
+			'A way to pitch venues for open dates',
+			'Gigs brought in from your Google Calendar',
+			'Updates you can send to people who follow you',
+		],
+	},
+];
+const steps = [
+	{ title: 'Find your page', text: 'Open the app and search for your venue or band in Explore.' },
+	{ title: 'Tap Claim This Profile', text: 'Sign in, or create a free account.' },
+	{ title: 'Tap Request Access', text: "Once we confirm it's yours, the page is yours to manage." },
+];
+---
+
+<Layout
+	title="For Venues & Bands | LiveMusicLocal"
+	showNav={true}
+	description={`Free pages for live music venues and bands in ${places}, Texas. List your shows, handle bookings and reach local fans. Here's how to claim yours.`}
+>
+	<main class="flex-grow flex flex-col items-center px-4 py-8 sm:py-12 relative overflow-hidden bg-[#121212]">
+		<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+		<div class="relative z-10 w-full max-w-5xl mx-auto flex flex-col gap-14 font-body text-on-surface-variant">
+			<div class="grid gap-10 lg:grid-cols-[1fr_300px] items-center">
+				<div>
+					<h1 class="font-display text-4xl md:text-6xl text-primary uppercase tracking-wider">For Venues &amp; Bands</h1>
+					<p class="mt-4 text-lg md:text-xl">
+						Get your shows in front of people looking for live music in {places}. Your page is free, and we may have already started it for you.
+					</p>
+					<div class="mt-6 flex flex-col sm:flex-row gap-3">
+						<a href={APP_URL} class="px-8 py-4 text-center bg-primary text-on-primary font-display text-lg uppercase tracking-wider rounded hover:bg-primary-container transition-colors">Find Your Page</a>
+						<a href={PHONE_LINK} class="px-8 py-4 text-center text-primary font-medium rounded border border-outline-variant hover:bg-primary/10 transition-colors">Call {PHONE}</a>
+					</div>
+				</div>
+				<figure>
+					<img
+						src="/images/app-venue-780.webp"
+						srcset="/images/app-venue-390.webp 390w, /images/app-venue-780.webp 780w"
+						sizes="300px"
+						width="780"
+						height="1688"
+						alt="Double Bar Saloon's page in the LiveMusicLocal app, with a photo of a full dance floor, the address, a description, website and Facebook buttons, and opening hours."
+						class="block w-full max-w-[300px] h-auto mx-auto rounded-xl border border-outline-variant/50 shadow-xl"
+					/>
+					<figcaption class="mt-3 text-center text-sm">Double Bar Saloon's page in the app</figcaption>
+				</figure>
+			</div>
+
+			<section aria-labelledby="get-title">
+				<h2 id="get-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">What you get for free</h2>
+				<div class="grid gap-4 md:grid-cols-2">
+					{groups.map((group) => (
+						<div class="p-6 rounded-xl border border-outline-variant/30 bg-surface-container/40">
+							<h3 class="font-label font-bold text-xl text-on-surface">{group.name}</h3>
+							<ul class="mt-3 list-disc pl-5 flex flex-col gap-2">
+								{group.items.map((item) => <li>{item}</li>)}
+							</ul>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section aria-labelledby="claim-title">
+				<h2 id="claim-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">How to claim your page</h2>
+				<ol class="grid gap-4 md:grid-cols-3">
+					{steps.map((step, i) => (
+						<li class="p-6 rounded-xl border border-outline-variant/30 bg-surface-container/40">
+							<span class="font-display text-3xl text-secondary" aria-hidden="true">{i + 1}</span>
+							<h3 class="mt-2 font-label font-bold text-xl text-on-surface">{step.title}</h3>
+							<p class="mt-2">{step.text}</p>
+						</li>
+					))}
+				</ol>
+				<p class="mt-4">
+					<strong class="text-on-surface">Not in the app yet?</strong> Register as a venue or artist and set up your page. We'll review it before fans can see it.
+				</p>
+			</section>
+
+			<section aria-labelledby="help-title" class="p-6 sm:p-8 rounded-xl border border-primary/50 bg-surface-container/40">
+				<h2 id="help-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider">Want a hand?</h2>
+				<p class="mt-3 text-lg">
+					Call Toby at <a href={PHONE_LINK} class="text-primary underline whitespace-nowrap">{PHONE}</a> or email <a href={`mailto:${EMAIL}`} class="text-primary underline">{EMAIL}</a>.
+				</p>
+			</section>
+		</div>
+	</main>
+</Layout>

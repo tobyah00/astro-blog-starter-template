@@ -7,3 +7,8 @@ export const SITE_DESCRIPTION =
 
 // The LiveMusicLocal web app (PWA). Used for every "Launch the App" link on the site.
 export const APP_URL = "https://app.livemusiclocal.com";
+
+// How venues, bands and sponsors reach Toby. The same details are on the printed flyers.
+export const PHONE = "866-432-2521";
+export const PHONE_LINK = "tel:+18664322521";
+export const EMAIL = "toby@higgincock.com";
