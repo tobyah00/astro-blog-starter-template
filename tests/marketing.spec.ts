@@ -110,7 +110,8 @@ test('homepage keeps the primary launch action high on mobile without overflow',
     await expect(launch).toHaveCSS('background-color', 'rgb(218, 185, 255)');
     const bounds = await launch.boundingBox();
     expect(bounds).not.toBeNull();
-    if (viewport.width === 390) {
+    // In view without scrolling on a typical phone and laptop.
+    if (viewport.height >= 844) {
       expect(bounds!.y).toBeGreaterThan(0);
       expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height);
     }
