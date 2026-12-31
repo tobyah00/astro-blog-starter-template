@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { APP_URL } from '../../consts';
+
+export function getStaticPaths() {
+	// Where each form ends up. See FormBasics.astro.
+	const pages = [
+		{
+			kind: 'contact',
+			title: 'Thanks for your message',
+			text: "We got it, and we'll get back to you by email.",
+			links: [{ href: '/live-music/', label: "See who's playing" }, { href: APP_URL, label: 'Launch the App' }],
+		},
+		{
+			kind: 'sponsor',
+			title: 'Thanks for backing local music',
+			text: "We got your sponsorship inquiry. We'll get back to you about pricing and next steps.",
+			links: [{ href: '/sponsors/', label: 'Meet our sponsors' }, { href: '/live-music/', label: "See who's playing" }],
+		},
+		{
+			kind: 'updates',
+			title: "You're on the list",
+			text: "We'll email you about new features and when the iPhone and Android apps launch. You don't have to wait, though: the app already works in your browser.",
+			links: [{ href: APP_URL, label: 'Launch the App' }, { href: '/live-music/', label: "See who's playing" }],
+		},
+	];
+	return pages.map((page) => ({ params: { kind: page.kind }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+
+<Layout title={`${page.title} | LiveMusicLocal`} showNav={true} noindex={true}>
+	<main class="flex-grow flex flex-col items-center justify-center px-4 py-16 relative overflow-hidden bg-[#121212]">
+		<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+		<div class="relative z-10 w-full max-w-2xl mx-auto text-center font-body text-on-surface-variant">
+			<h1 class="font-display text-4xl md:text-6xl text-primary uppercase tracking-wider">{page.title}</h1>
+			<p class="mt-5 text-lg">{page.text}</p>
+			<div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+				{page.links.map((link, i) => (
+					<a href={link.href} class:list={['px-8 py-4 rounded transition-colors', i === 0 ? 'bg-primary text-on-primary font-display text-lg uppercase tracking-wider hover:bg-primary-container' : 'text-primary font-medium border border-outline-variant hover:bg-primary/10']}>{link.label}</a>
+				))}
+			</div>
+		</div>
+	</main>
+</Layout>

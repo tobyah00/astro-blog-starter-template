@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { intro, sponsorsFrom, sponsorsHtml, webAddress } from "./sponsors.js";
+import { intro, sponsorRowHtml, sponsorsFrom, sponsorsHtml, webAddress } from "./sponsors.js";
 
 const LOGO = "https://firebasestorage.googleapis.com/v0/b/x/o/l.png?alt=media&token=1";
 const data = {
@@ -63,4 +63,12 @@ test("long descriptions are cut to a short intro", () => {
   const cut = intro("word ".repeat(100));
   assert.ok(cut.length <= 241 && cut.endsWith("word…"));
   assert.equal(intro(undefined), "");
+});
+
+test("the home page row shows only sponsors with a logo", () => {
+  const html = sponsorRowHtml(sponsorsFrom(data));
+  assert.equal(html.match(/<li>/g).length, 2);
+  assert.ok(html.includes('alt="The Room"') && html.includes('alt="Gold Co"'));
+  assert.ok(html.includes('href="https://gold.example/" rel="sponsored noopener"'));
+  assert.equal(sponsorRowHtml([]), null);
 });

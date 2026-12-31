@@ -120,6 +120,18 @@ export function sponsorsHtml(sponsors) {
   }).join("");
 }
 
+/** The logos in one row for the home page, or null when nobody has one. */
+export function sponsorRowHtml(sponsors) {
+  const items = sponsors.filter((s) => s.logo).map((s) => {
+    const image = `<img src="${escapeHtml(s.logo)}" alt="${escapeHtml(s.name)}" loading="lazy" decoding="async">`;
+    const link = s.website
+      ? `<a href="${escapeHtml(s.website)}" rel="sponsored noopener" class="sponsor-logo">${image}</a>`
+      : `<a href="/sponsors/" class="sponsor-logo">${image}</a>`;
+    return `<li>${link}</li>`;
+  });
+  return items.length ? `<ul class="sponsor-row">${items.join("")}</ul>` : null;
+}
+
 /** Reads the sponsors the way a signed-out visitor would, with no key. */
 export async function loadSponsors() {
   const [sponsors, artists, venues] = await Promise.all([

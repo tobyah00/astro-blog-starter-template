@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const routes = ['/', '/about', '/contact', '/sponsor', '/sponsors', '/privacy', '/terms', '/venues-and-bands', '/live-music/', '/live-music/midland-tx/', '/live-music/odessa-tx/'];
 
@@ -53,8 +53,8 @@ test('all pages expose canonical and social metadata with distinct descriptions'
     descriptions.add(description!);
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description!);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical!);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://livemusiclocal.com/images/logo-hero.webp');
-    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\/livemusiclocal\.com\/images\/link-(home|shows|sponsors|venues)\.jpg$/);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   }
   expect(descriptions.size).toBe(routes.length);
 });
@@ -63,7 +63,7 @@ test('privacy discloses providers and has a stable revision', async ({ page }) =
   await page.goto('/privacy');
   await expect(page.getByRole('main')).toContainText('Formspree');
   await expect(page.getByRole('main')).toContainText('Google Fonts');
-  await expect(page.getByRole('main')).toContainText('Last updated: November 8, 2026');
+  await expect(page.getByRole('main')).toContainText('Last updated: December 31, 2026');
 });
 
 
@@ -90,7 +90,7 @@ test('all routes retain Tailwind styling and real image assets at desktop and mo
 
 test('public assets and production sitemap are served; unknown paths are real 404s', async ({ request }) => {
   // The sitemap integration generates XML during build, not in Astro dev.
-  const paths = ['/favicon.ico', '/robots.txt', '/images/logo-hero.webp'];
+  const paths = ['/favicon.ico', '/robots.txt', '/images/link-home.jpg', '/images/link-shows.jpg', '/images/link-sponsors.jpg', '/images/link-venues.jpg', '/images/logo-hero.webp'];
   if (process.env.TEST_PRODUCTION === '1') paths.push('/sitemap-index.xml', '/sitemap-0.xml');
   for (const path of paths) {
     const response = await request.get(path);
@@ -206,4 +206,71 @@ test('shows page has a section for every city', async ({ page }) => {
   for (const slug of ['midland-tx', 'odessa-tx']) {
     await expect(page.locator(`#${slug} [data-shows="${slug}"] a`).first()).toHaveAttribute('href', /^https:\/\/app\.livemusiclocal\.com/);
   }
+});
+
+// Formspree is always faked here, so tests never send anything.
+const fillForm = {
+  contact: async (page: Page) => {
+    await page.goto('/contact/');
+    await page.getByLabel('Name').fill('Test');
+    await page.getByLabel('Message').fill('Hello');
+    await page.locator('main form [name="email"]').fill('test@example.com');
+  },
+  sponsor: async (page: Page) => {
+    await page.goto('/sponsor/');
+    for (const name of ['firstName', 'lastName', 'company']) await page.locator(`[name="${name}"]`).fill('Test');
+    await page.locator('main form [name="email"]').fill('test@example.com');
+  },
+  updates: async (page: Page) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Get Updates' }).click();
+    await page.getByLabel('Email address', { exact: true }).fill('test@example.com');
+  },
+};
+
+for (const [kind, fill] of Object.entries(fillForm)) {
+  test(`the ${kind} form is labelled and ends on its own thank-you page`, async ({ page }) => {
+    let sent = '';
+    await page.route('https://formspree.io/**', async (route) => {
+      sent = route.request().postData() || '';
+      await route.fulfill({ json: { ok: true }, headers: { 'Access-Control-Allow-Origin': '*' } });
+    });
+    await fill(page);
+    await page.locator('main form button[type="submit"]').click();
+    await page.waitForURL(`**/thanks/${kind}/`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    expect(sent).toContain('livemusiclocal.com');
+    expect(sent).toMatch(new RegExp(`name="form"\\s+${kind}`));
+  });
+}
+
+test('a form that fails to send says so and keeps what was typed', async ({ page }) => {
+  const answers = [
+    { status: 422, says: 'check your email address' },
+    { status: 0, says: 'Check your connection' },
+  ];
+  for (const { status, says } of answers) {
+    await page.unrouteAll();
+    await page.route('https://formspree.io/**', (route) => (status
+      ? route.fulfill({ status, json: { errors: [] }, headers: { 'Access-Control-Allow-Origin': '*' } })
+      : route.abort()));
+    await fillForm.contact(page);
+    await page.getByRole('button', { name: 'Send Message' }).click();
+    await expect(page.getByRole('alert')).toContainText(says);
+    await expect(page.getByLabel('Message')).toHaveValue('Hello');
+    await expect(page.getByRole('button', { name: 'Send Message' })).toBeEnabled();
+  }
+});
+
+test('a form Formspree refuses is posted the normal way instead', async ({ page }) => {
+  const kinds: string[] = [];
+  await page.route('https://formspree.io/**', (route) => {
+    kinds.push(route.request().resourceType());
+    return route.fulfill({ status: 403, body: 'Formspree page', headers: { 'Access-Control-Allow-Origin': '*' } });
+  });
+  await fillForm.contact(page);
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await page.waitForURL('https://formspree.io/**');
+  expect(kinds).toEqual(['fetch', 'document']);
 });

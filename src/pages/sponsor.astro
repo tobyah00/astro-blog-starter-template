@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FormBasics from '../components/FormBasics.astro';
 import cities from '../cities.json';
 
 const places = cities.map((city) => city.name).join(' and ');
@@ -33,7 +34,7 @@ const levels = [
 ];
 ---
 
-<Layout title="Become a Sponsor - LiveMusicLocal" showNav={true} description={`Sponsor LiveMusicLocal, a local artist or a venue in ${places}, Texas. See the four sponsorship levels and what every sponsor gets.`}>
+<Layout title="Become a Sponsor - LiveMusicLocal" showNav={true} image="sponsors" description={`Sponsor LiveMusicLocal, a local artist or a venue in ${places}, Texas. See the four sponsorship levels and what every sponsor gets.`}>
 	<main class="flex-grow flex flex-col items-center justify-start p-8 relative overflow-hidden bg-[#121212]">
 		<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
 
@@ -81,7 +82,7 @@ const levels = [
 			<section aria-labelledby="levels-title" class="flex flex-col gap-6">
 				<div class="text-center">
 					<h2 id="levels-title" class="font-display text-3xl md:text-4xl text-primary uppercase tracking-wider">Sponsorship Levels</h2>
-					<p class="mt-3 mx-auto max-w-2xl font-body text-on-surface-variant">All four levels are open to platform, artist and venue sponsors. Platinum and Gold show your logo in the app. Your level also sets your badge color and how high you're listed in your group.</p>
+					<p class="mt-3 mx-auto max-w-2xl font-body text-on-surface-variant">All four levels are open to platform, artist and venue sponsors. Platinum and Gold show your logo in the app, on our sponsors page and on this site's home page. Your level also sets your badge color and how high you're listed in your group.</p>
 				</div>
 				<ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
 					{levels.map((level) => (
@@ -114,6 +115,7 @@ const levels = [
 				</div>
 				<div class="glass-panel p-6 sm:p-8 rounded-xl border border-outline-variant/30">
                 <form action="https://formspree.io/f/xzdonjnv" method="POST" class="flex flex-col gap-6">
+                    <FormBasics kind="sponsor" subject="Sponsor inquiry from livemusiclocal.com" />
 
                     <div class="flex flex-col md:flex-row gap-6">
                         <div class="flex flex-col gap-2 flex-1">
