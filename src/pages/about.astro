@@ -1,41 +1,75 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import cities from '../cities.json';
+import { APP_URL } from '../consts';
+
+const places = cities.map((city) => city.name).join(' and ');
+const groups = [
+	{
+		name: 'Fans',
+		text: "See who's playing, follow the bands and venues you like, and get alerts about new shows. You can browse without an account.",
+	},
+	{
+		name: 'Bands',
+		text: 'Run your own page, shows and press kit, and tell your followers where to find you next. It\'s free.',
+	},
+	{
+		name: 'Venues',
+		text: 'Keep your page and calendar up to date, take booking requests from bands, and reach people looking for a night out. It\'s free.',
+	},
+];
 ---
 
-<Layout title="About Us - LiveMusicLocal" showNav={true} description="LiveMusicLocal connects music fans in Midland and Odessa, Texas with local bands and venues.">
-	<main class="flex-grow flex flex-col items-center justify-start p-8 relative overflow-hidden bg-[#121212]">
-		<!-- Background Glow Effects -->
+<Layout title="About Us - LiveMusicLocal" showNav={true} description={`LiveMusicLocal is a free app for finding live music in ${places}, Texas. See what it does, where the shows come from and who's behind it.`}>
+	<main class="flex-grow flex flex-col items-center px-4 py-8 sm:py-12 relative overflow-hidden bg-[#121212]">
 		<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
-
-		<div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col gap-8">
-			<h1 class="font-display text-4xl md:text-6xl text-primary uppercase tracking-wider">
-				About Us
-			</h1>
-
-			<div class="glass-panel p-8 rounded-xl border border-outline-variant/30 backdrop-blur-xl bg-surface-container/40">
-                <div class="prose prose-invert max-w-none font-body text-on-surface-variant">
-                    <p class="text-lg leading-relaxed mb-6">
-                        Welcome to LiveMusicLocal. We are passionate about connecting fans to the heartbeat of their local music scene.
-                        Our mission is to make it easier than ever to discover amazing artists playing right in your backyard.
-                        We're starting in Midland and Odessa, Texas, with more cities to come.
-                    </p>
-                    <p class="text-lg leading-relaxed mb-6">
-                        Whether you're looking for the raw energy of a punk show in a basement, or the smooth sounds of jazz in a cozy lounge,
-                        we believe that live music is a vital part of every community.
-                    </p>
-                    <p class="text-lg leading-relaxed">
-                        Stay tuned as we build the ultimate platform for local live music discovery.
-                    </p>
-                </div>
+		<div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col gap-12 font-body text-on-surface-variant">
+			<div>
+				<h1 class="font-display text-4xl md:text-6xl text-primary uppercase tracking-wider">About Us</h1>
+				<p class="mt-4 text-lg md:text-xl max-w-3xl">
+					LiveMusicLocal is a free app that shows you who's playing in {places}, Texas, and where.
+					We want more people to find local music, and more local bands and venues to get found.
+				</p>
 			</div>
+
+			<section aria-labelledby="who-title">
+				<h2 id="who-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">Who it's for</h2>
+				<div class="grid gap-4 md:grid-cols-3">
+					{groups.map((group) => (
+						<div class="p-6 rounded-xl border border-outline-variant/30 bg-surface-container/40">
+							<h3 class="font-label font-bold text-xl text-on-surface">{group.name}</h3>
+							<p class="mt-2">{group.text}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section aria-labelledby="listings-title" class="max-w-3xl">
+				<h2 id="listings-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">Where the shows come from</h2>
+				<p class="text-lg">
+					Bands and venues can add their own shows. We also look for shows ourselves, and fans can send in ones we missed.
+					A person reviews every fan suggestion before it goes on the app. If something looks wrong, tap Suggest an Edit and we'll check it.
+				</p>
+			</section>
+
+			<section aria-labelledby="behind-title" class="max-w-3xl">
+				<h2 id="behind-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">Who's behind it</h2>
+				<p class="text-lg">
+					LiveMusicLocal was created by Toby Higginbotham, who runs HIGGINCOCK, a technology and live sound business.
+				</p>
+			</section>
+
+			<section aria-labelledby="next-title" class="max-w-3xl">
+				<h2 id="next-title" class="font-display text-2xl md:text-3xl text-on-surface uppercase tracking-wider mb-4">What's next</h2>
+				<p class="text-lg">
+					We're in open beta, so we're still adding to the app and fixing things. iPhone and Android apps are on the way, and so are more cities.
+				</p>
+				<div class="mt-6 flex flex-col sm:flex-row gap-3">
+					<a href={APP_URL} class="px-8 py-4 text-center bg-primary text-on-primary font-display text-lg uppercase tracking-wider rounded hover:bg-primary-container transition-colors">Launch the App</a>
+					<a href="/contact/" class="px-8 py-4 text-center text-primary font-medium rounded border border-outline-variant hover:bg-primary/10 transition-colors">Contact Us</a>
+					<a href="/sponsor/" class="px-8 py-4 text-center text-primary font-medium rounded border border-outline-variant hover:bg-primary/10 transition-colors">Become a Sponsor</a>
+				</div>
+			</section>
 		</div>
 	</main>
 </Layout>
-
-<style>
-	.glass-panel {
-		background: rgba(26, 26, 26, 0.4);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-	}
-</style>
