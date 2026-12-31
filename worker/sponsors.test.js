@@ -15,7 +15,7 @@ const data = {
     { id: "a_2", name: "Gone", status: "Suspended", isSponsor: true, sponsorLevel: "PLATINUM" },
   ],
   venues: [
-    { id: "v_1", name: "The Room", approvalStatus: "Active", isSponsor: true, sponsorLevel: "PLATINUM", website: "https://room.example" },
+    { id: "v_1", name: "The Room", approvalStatus: "Active", isSponsor: true, sponsorLevel: "PLATINUM", sponsorLogoUrl: LOGO, website: "https://room.example" },
     { id: "v_2", name: "Plain Room", approvalStatus: "Active", isSponsor: false },
   ],
 };
@@ -37,6 +37,7 @@ test("logos are for Platinum and Gold, and only from the app's storage", () => {
   assert.equal(logos["Gold Co"], LOGO);
   assert.equal(logos["Silver <Co>"], "");
   assert.equal(logos.Backer, "");
+  assert.equal(logos["The Room"], LOGO);
 });
 
 test("writes each group safely, with marked links", () => {
