@@ -4,10 +4,10 @@
  * tested with plain Node.
  */
 const DOCS = "https://firestore.googleapis.com/v1/projects/livemusiclocal/databases/livemusicdb/documents";
-const APP = "https://app.livemusiclocal.com";
+export const APP = "https://app.livemusiclocal.com";
 const TIME_ZONE = "America/Chicago";
 
-const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const dayKey = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(new Date(date));
 
@@ -33,7 +33,7 @@ function priceOf(show) {
   return !price || /^tbd$/i.test(price) ? "" : /^free$/i.test(price) ? "Free" : price;
 }
 
-const hasPage = (id) => /^[av]_[A-Za-z0-9_-]+$/.test(id || "");
+export const hasPage = (id) => /^[av]_[A-Za-z0-9_-]+$/.test(id || "");
 
 /**
  * The upcoming shows and the venues fans may see, each with its city. Offers
@@ -99,7 +99,7 @@ function plainFields(doc) {
   return { ...Object.fromEntries(fields), id: doc.name.split("/").pop() };
 }
 
-async function query(collectionId, fields, extra = {}) {
+export async function query(collectionId, fields, extra = {}) {
   const r = await fetch(`${DOCS}:runQuery`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
